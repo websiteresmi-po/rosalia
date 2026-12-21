@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3b15">
+  <title>Rosaliaindah — Pemesanan Tiket Bus</title>
+  <meta name="description" content="Pesan tiket bus Rosaliaindah dengan pilihan kursi interaktif, 690 rute kota/kabupaten/kecamatan, dan e-ticket instan.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rosaliaindah.my.id/">
+  <meta property="og:url" content="https://rosaliaindah.my.id/">
+  <meta property="og:site_name" content="Rosaliaindah">
+  <meta property="og:title" content="Rosaliaindah — Standar Kenyamanan Perjalanan">
+  <meta property="og:description" content="Pilih kursi interaktif, cek jadwal keberangkatan, dan kelola e-ticket Rosaliaindah.">
+  <meta property="og:image" content="https://rosaliaindah.my.id/41156.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rosaliaindah.my.id/41156.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #7c3b15;
+      --brown-dark: #4f230a;
+      --orange: #f46a06;
+      --orange-dark: #d95800;
+      --pill-bg: #f5f5f5;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0b2c6b;
+      --primary-dark: #071e4a;
+      --primary-soft: #eff6ff;
+      --shadow: 0 10px 28px rgba(17, 24, 39, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #f3f4f6; color: var(--text); line-height: 1.45; }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #ffffff;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.16);
+      position: relative;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 1rem;
+      background: #7c3b15;
+      color: #fff;
+    }
+    .menu-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.65rem;
+      line-height: 1;
+      padding: 0.15rem 0.35rem;
+      cursor: pointer;
+    }
+    .drawer {
+      display: none;
+      flex-direction: column;
+      background: var(--brown-dark);
+      padding: 0.35rem 1rem 0.8rem;
+      position: sticky;
+      top: 56px;
+      z-index: 59;
+    }
+    .drawer.open { display: flex; }
+    .drawer a {
+      color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 600;
+      padding: 0.55rem 0.2rem; border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+    .drawer a:last-child { border-bottom: none; }
+
+    .hero {
+      position: relative;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1.4rem 1.1rem 2.4rem;
+      align-items: flex-start;
+      text-align: left;
+      background:
+        linear-gradient(90deg, rgba(17,24,39,0.72) 0%, rgba(17,24,39,0.35) 55%, rgba(17,24,39,0.12) 100%),
+        url("41156.jpg") center/cover no-repeat;
+    }
+    .hero-copy { max-width: 280px; }
+    .hero-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.18;
+      margin-bottom: 0.35rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    }
+    .hero-sub {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.95);
+      line-height: 1.38;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    }
+
+    .hero-wrap {
+      position: relative;
+      background: var(--orange);
+      padding-bottom: 1.2rem;
+    }
+    .hero-tab-wrap {
+      position: relative;
+      z-index: 5;
+      margin: -1.8rem 0.9rem 0;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-tab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(58, 46, 38, 0.92);
+      color: #ffffff;
+      padding: 0.65rem 1.05rem;
+      border-radius: 14px 14px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    }
+    .form-panel {
+      position: relative;
+      z-index: 4;
+      background: #ffffff;
+      margin: 0 0.9rem;
+      border-radius: 0 18px 18px 18px;
+      padding: 1rem 0.95rem 1.15rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+    }
+    .quick-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.25rem;
+      margin: 0 0 0.85rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .qtab {
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: #6b7280;
+      padding: 0.52rem 0.15rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qtab.active {
+      color: var(--brown);
+      border-bottom-color: var(--orange);
+      font-weight: 800;
+    }
+
+    .pill-field {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--pill-bg);
+      border-radius: 999px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.68rem;
+      cursor: pointer;
+      border: 1px solid #ededed;
+      transition: 0.15s;
+    }
+    .pill-field:hover { background: #ececec; }
+    .pill-icon { width: 28px; height: 28px; display: grid; place-items: center; color: #4b5563; font-size: 1.1rem; flex-shrink: 0; }
+    .pill-body { flex: 1; min-width: 0; }
+    .pill-label { font-size: 0.72rem; color: var(--muted); font-weight: 500; line-height: 1.15; }
+    .pill-value { font-size: 0.96rem; font-weight: 700; color: var(--text); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pill-swap {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid #d1d5db;
+      background: #fff; color: var(--brown); font-size: 0.88rem; cursor: pointer; flex-shrink: 0;
+    }
+
+    .search-cta {
+      width: 100%; border: none; border-radius: 999px; background: var(--orange); color: #fff;
+      font-size: 1.04rem; font-weight: 700; padding: 0.92rem 1.2rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+      cursor: pointer; margin-top: 0.55rem; box-shadow: 0 8px 18px rgba(244, 106, 6, 0.34);
+    }
+    .search-cta:hover { background: var(--orange-dark); }
+
+    .notice-box {
+      margin-top: 0.75rem; padding: 0.75rem 0.9rem; border-radius: 12px;
+      background: #fff7ed; border: 1px solid #fed7aa; color: var(--brown-dark); font-size: 0.83rem;
+    }
+
+    section { padding: 1.25rem 1rem; background: #fff; }
+    .kicker { color: var(--orange-dark); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    h2.sec-title { font-size: 1.25rem; font-weight: 800; margin: 0.15rem 0 0.25rem; color: var(--text); }
+    .sec-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.85rem; }
+
+    .chip {
+      border: 1px solid var(--border); background: #fff; color: var(--muted);
+      padding: 0.36rem 0.72rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: #fff7ed; border-color: var(--orange); color: var(--brown); }
+
+    .trip-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .trip-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 0.95rem; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 0.6rem;
+    }
+    .trip-class { font-size: 0.76rem; font-weight: 800; color: var(--brown); text-transform: uppercase; }
+    .trip-route { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    .trip-end { min-width: 80px; max-width: 120px; }
+    .trip-end.right { text-align: right; }
+    .trip-time { font-size: 1.12rem; font-weight: 800; }
+    .trip-date { font-size: 0.7rem; color: var(--muted); }
+    .trip-city { font-size: 0.68rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .trip-mid { flex: 1; padding-top: 0.45rem; text-align: center; }
+    .trip-line { display: flex; align-items: center; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; }
+    .dash { flex: 1; border-top: 1.5px dashed #94a3b8; margin: 0 4px; }
+    .trip-dur { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+    .trip-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+    .trip-seats { font-size: 0.78rem; color: #334155; }
+    .trip-seats strong { color: var(--brown); }
+    .trip-price { font-size: 1.04rem; font-weight: 800; color: var(--orange-dark); text-align: right; }
+    .trip-price span { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+    .trip-btn {
+      width: 100%; border: none; border-radius: 999px; padding: 0.72rem;
+      background: var(--orange); color: #fff; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+    }
+
+    .route-list { display: grid; gap: 0.7rem; }
+    .route-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; cursor: pointer; }
+    .route-card:hover { border-color: var(--orange); background: #fef2f2; }
+    .route-meta { display: flex; justify-content: space-between; margin-top: 0.45rem; font-size: 0.84rem; }
+    .route-meta strong { color: var(--brown); }
+
+    .livechat-fab {
+      position: fixed; right: max(12px, calc(50% - 228px)); bottom: 18px; z-index: 80;
+      display: flex; flex-direction: column; align-items: center; background: transparent; border: none; cursor: pointer;
+    }
+    .livechat-bus {
+      width: 74px; height: 58px; background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      border: 3px solid #fff; border-radius: 20px 20px 14px 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; color: #fff;
+    }
+    .livechat-bus::before { content: "🎧"; position: absolute; top: -12px; font-size: 1.05rem; }
+    .livechat-bus span { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em; background: rgba(0,0,0,0.25); padding: 0.1rem 0.4rem; border-radius: 999px; }
+    .livechat-label {
+      margin-top: -8px; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 800;
+      padding: 0.16rem 0.55rem; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .modal { display: none; position: fixed; inset: 0; z-index: 140; background: rgba(0,0,0,0.65); align-items: flex-end; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 1.1rem 1rem 1.4rem; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.7rem; margin-bottom: 0.8rem; }
+    .close-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 1.15rem; cursor: pointer; }
+    .picker-search { width: 100%; border: 1.5px solid var(--orange); border-radius: 12px; padding: 0.72rem 0.85rem; font-size: 0.92rem; margin-bottom: 0.65rem; outline: none; }
+    .picker-list { display: flex; flex-direction: column; gap: 0.35rem; max-height: 56vh; overflow-y: auto; }
+    .picker-item { padding: 0.68rem 0.8rem; border-radius: 10px; border: 1px solid var(--border); background: #fff; text-align: left; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .picker-item:hover { background: #fff7ed; border-color: var(--orange); color: var(--brown); }
+
+    .deck-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .cabin { background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 14px; padding: 0.9rem; margin-bottom: 0.8rem; }
+    .driver-row { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); border-bottom: 1px dashed #93c5fd; padding-bottom: 0.45rem; margin-bottom: 0.65rem; text-transform: uppercase; }
+    .seat-grid { display: grid; gap: 0.5rem; }
+    .seat { padding: 0.55rem 0.25rem; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .seat.occ { background: #e2e8f0; color: #94a3b8; text-decoration: line-through; cursor: not-allowed; }
+    .seat.sel { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
+    .seat.aisle { background: transparent; border: none; color: #94a3b8; font-size: 0.65rem; cursor: default; pointer-events: none; }
+    .seat-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .seat-chip { font-size: 0.72rem; font-weight: 600; padding: 0.24rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); background: #f8fafc; cursor: pointer; }
+    .seat-chip.occ { background: #e2e8f0; color: #64748b; text-decoration: line-through; cursor: not-allowed; }
+    .seat-chip.sel { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+    .plain-input { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.78rem; background: #f9fafb; font-size: 0.9rem; margin-bottom: 0.6rem; }
+    .btn-primary { width: 100%; border: none; border-radius: 999px; padding: 0.85rem 1rem; background: var(--orange); color: #fff; font-size: 0.94rem; font-weight: 800; cursor: pointer; }
+    .btn-outline { width: 100%; border: 1.5px solid var(--brown); border-radius: 999px; padding: 0.72rem 1rem; background: #fff; color: var(--brown); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .pay-detail { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem; font-size: 0.8rem; margin-bottom: 0.75rem; text-align: center; }
+    .qris-img { width: 190px; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 0.35rem; margin: 0.45rem auto; display: block; }
+    .summary { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 0.8rem; font-size: 0.82rem; margin: 0.75rem 0; }
+    .sum-row { display: flex; justify-content: space-between; margin-bottom: 0.28rem; }
+    .sum-row.total { border-top: 1px solid #fecaca; padding-top: 0.45rem; margin-top: 0.45rem; font-size: 0.96rem; color: var(--brown); font-weight: 800; }
+
+    .ticket-card { border: 2px solid var(--brown); border-radius: 14px; overflow: hidden; }
+    .ticket-top { background: var(--brown); color: #fff; padding: 0.85rem 1rem; display: flex; justify-content: space-between; font-weight: 800; }
+    .ticket-body { padding: 1rem; font-size: 0.84rem; }
+    .ticket-code { text-align: center; background: #fef2f2; border: 1px dashed var(--orange); border-radius: 8px; padding: 0.65rem; margin-bottom: 0.8rem; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.12em; color: var(--brown); }
+    .t-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .t-grid small { display: block; font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+
+    footer { background: var(--brown-dark); color: #fff; padding: 1.5rem 1rem 4.8rem; font-size: 0.8rem; }
+    footer a { color: #fdba74; }
+    @media print {
+      body * { visibility: hidden; }
+      #ticketModal, #ticketModal * { visibility: visible; }
+      #ticketModal { position: static; background: #fff; display: block !important; }
+      .no-print { display: none !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Rosaliaindah",
+    "url": "https://rosaliaindah.my.id/"
+  }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="topbar" style="background:#7c3b15;padding:0.72rem 1rem;">
+      <a href="#beranda" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;background:#ffffff;padding:0.35rem 0.9rem;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+        <span style="display:inline-grid;place-items:center;width:28px;height:24px;border-radius:5px;background:linear-gradient(135deg,#0284c7 0%,#eab308 55%,#f46a06 100%);color:#fff;font-weight:900;font-size:0.82rem;letter-spacing:-0.03em;">RI</span>
+        <span style="line-height:1.05;">
+          <strong style="display:block;font-size:0.84rem;font-weight:900;color:#0b2c6b;letter-spacing:0.02em;">ROSALIA INDAH</strong>
+          <small style="display:block;font-size:0.48rem;color:#4b5563;font-weight:600;">Mitra Setia Perjalanan Anda</small>
+        </span>
+      </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" style="font-size:1.75rem;">&#9776;</button>
+    </nav>
+
+    <div class="drawer" id="drawer">
+      <a href="#beranda" onclick="toggleDrawer(false)">Cari Tiket Bus</a>
+      <a href="#rute" onclick="toggleDrawer(false)">Rute Populer</a>
+      <a href="#kontak" onclick="toggleDrawer(false)">Info Resmi</a>
+    </div>
+
+    <div class="hero-wrap">
+      <header class="hero" id="beranda">
+        <div class="hero-copy">
+          <h1 class="hero-title">Armada Terbaik</h1>
+          <p class="hero-sub">Pengalaman perjalanan terbaik dengan beragam fasilitas</p>
+        </div>
+      </header>
+
+      <div class="hero-tab-wrap">
+        <div class="hero-tab-badge"><span>🎫</span> <span>Cari Tiket Bus</span></div>
+      </div>
+
+      <main class="form-panel">
+        <div class="quick-tabs" id="quickTabs">
+          <button type="button" class="qtab active" data-mode="book">Beli Tiket</button>
+          <button type="button" class="qtab" data-mode="cek">Cek Tiket</button>
+          <button type="button" class="qtab" data-mode="charter">Pariwisata</button>
+          <button type="button" class="qtab" data-mode="paket">Cek Paket</button>
+        </div>
+
+        <form id="modeBook">
+          <div class="pill-field" onclick="openPicker('origin')">
+            <div class="pill-icon">📍</div>
+            <div class="pill-body">
+              <div class="pill-label">Asal</div>
+              <div class="pill-value" id="originDisplay">Pilih kota asal</div>
+            </div>
+            <button type="button" class="pill-swap" id="swapBtn" title="Tukar rute" onclick="event.stopPropagation();swapCities();">⇅</button>
+          </div>
+
+          <div class="pill-field" onclick="openPicker('dest')">
+            <div class="pill-icon">🎯</div>
+            <div class="pill-body">
+              <div class="pill-label">Tujuan</div>
+              <div class="pill-value" id="destDisplay">Pilih kota tujuan</div>
+            </div>
+          </div>
+
+          <div class="pill-field" onclick="const el=document.getElementById('travelDate'); recordTouchedDate(el.value || state.date || new Date().toISOString().split('T')[0]); el.showPicker ? el.showPicker() : el.focus()">
+            <div class="pill-icon">📅</div>
+            <div class="pill-body">
+              <div class="pill-label">Pergi</div>
+              <div class="pill-value" id="dateDisplay">yyyy-mm-dd</div>
+              <input type="date" id="travelDate" style="position:absolute;opacity:0;pointer-events:none;">
+            </div>
+          </div>
+
+          <div class="pill-field" onclick="openPaxModal()">
+            <div class="pill-icon">💺</div>
+            <div class="pill-body">
+              <div class="pill-label">Jumlah Kursi</div>
+              <div class="pill-value" id="paxDisplay">1 Kursi</div>
+            </div>
+          </div>
+
+          <div class="pill-field" onclick="openClassModal()">
+            <div class="pill-icon">🚌</div>
+            <div class="pill-body">
+              <div class="pill-label">Kelas</div>
+              <div class="pill-value" id="classDisplay">Semua Kelas Armada</div>
+            </div>
+          </div>
+
+          <div class="pill-field" style="justify-content:space-between;cursor:default;" onclick="event.stopPropagation();">
+            <div style="display:flex;align-items:center;gap:0.8rem;">
+              <div class="pill-icon">⇄</div>
+              <div class="pill-body">
+                <div class="pill-value" style="font-size:0.95rem;">Pulang-Pergi</div>
+                <div class="pill-label">Tambah perjalanan kembali</div>
+              </div>
+            </div>
+            <label style="position:relative;display:inline-block;width:46px;height:26px;cursor:pointer;">
+              <input type="checkbox" id="roundTripToggle" style="opacity:0;width:0;height:0;">
+              <span style="position:absolute;inset:0;background:#cbd5e1;border-radius:999px;transition:.2s;"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="search-cta">🔍 <span>Cari Tiket</span></button>
+        </form>
+
+        <div id="modeCek" style="display:none;">
+          <input type="text" id="cekInput" class="plain-input" placeholder="Kode Booking (RI-XXXXXX) atau No. HP">
+          <button type="button" class="btn-primary" id="btnCekTiket">Cek Status Tiket</button>
+          <div id="cekOutput" class="notice-box" style="display:none;"></div>
+        </div>
+
+        <div id="modeCharter" style="display:none;">
+          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:0.65rem;">Sewa bus pariwisata resmi Rosaliaindah:</p>
+          <a href="https://juragan99transportasi.com" target="_blank" rel="noopener" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">Buka juragan99transportasi.com</a>
+        </div>
+
+        <div id="modePaket" style="display:none;">
+          <input type="text" id="resiInput" class="plain-input" placeholder="Nomor resi Rosaliaindah Express...">
+          <button type="button" class="btn-primary" id="btnCekResi">Lacak Paket</button>
+          <div id="resiOutput" class="notice-box" style="display:none;"></div>
+        </div>
+      </main>
+    </div>
+
+    <section id="resultsSection" style="display:none;background:#fff7ed;border-bottom:1px solid #fed7aa;">
+      <span class="kicker">Hasil Pencarian</span>
+      <h2 class="sec-title">Jadwal Tersedia</h2>
+      <p class="sec-sub" id="routeSummary"></p>
+      <div class="trip-list" id="scheduleList"></div>
+    </section>
+
+    <section id="rute">
+      <span class="kicker">Rute Favorit</span>
+      <h2 class="sec-title">Destinasi Populer</h2>
+      <p class="sec-sub">690 rute kota, kabupaten, dan kecamatan tersedia di pencarian.</p>
+      <div class="route-list">
+        <div class="route-card" onclick="quickSearch('Solo (Palur)','Jakarta Timur (Pulo Gebang)')">
+          <strong>Solo → Jakarta</strong><br><small style="color:var(--muted);">Estimasi 9-10 jam • Via Tol Trans Jawa</small>
+          <div class="route-meta"><span>Mulai dari</span><strong>Rp 415.500</strong></div>
+        </div>
+        <div class="route-card" onclick="quickSearch('Kab. Ogan Komering Ilir (Kayuagung)','Jakarta Timur (Pulo Gebang)')">
+          <strong>OKI (Kayuagung) → Jakarta</strong><br><small style="color:var(--muted);">Lintas Sumatera • Double Decker &amp; Executive</small>
+          <div class="route-meta"><span>Mulai dari</span><strong>Rp 385.500</strong></div>
+        </div>
+        <div class="route-card" onclick="quickSearch('Malang (Arjosari)','Solo (Palur)')">
+          <strong>Malang → Solo</strong><br><small style="color:var(--muted);">Estimasi 6 jam • Via Tol Trans Jawa</small>
+          <div class="route-meta"><span>Mulai dari</span><strong>Rp 274.000</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="kontak">
+      <strong style="display:block;font-size:0.95rem;margin-bottom:0.25rem;">ROSALIAINDAH</strong>
+      <p>Website resmi: <a href="https://juragan99transportasi.com" target="_blank" rel="noopener">juragan99transportasi.com</a></p>
+    </footer>
+  </div>
+
+  <button type="button" class="livechat-fab" onclick="window.open('https://wa.me/62818599554?text=Halo%20Rosaliaindah%2C%20saya%20ingin%20bertanya%20tentang%20pemesanan%20tiket%20bus.', '_blank', 'noopener');" aria-label="Live Chat">
+    <div class="livechat-bus"><span>CHAT</span></div>
+    <div class="livechat-label">Live Chat</div>
+  </button>
+
+  <div class="modal" id="pickerModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="pickerTitle">Pilih Wilayah</strong>
+        <button type="button" class="close-btn" onclick="closeModal('pickerModal')">&times;</button>
+      </div>
+      <input type="text" id="pickerSearch" class="picker-search" placeholder="Ketik nama kota, daerah, atau kabupaten...">
+      <div class="picker-list" id="pickerList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="seatModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <strong id="modalTitle">Pilih Kursi</strong>
+          <div style="font-size:0.75rem;color:var(--muted);" id="modalSub"></div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('seatModal')">&times;</button>
+      </div>
+      <div class="deck-tabs">
+        <button type="button" class="chip active" data-deck="lower">Dek Bawah</button>
+        <button type="button" class="chip" data-deck="upper">Dek Atas</button>
+      </div>
+      <div class="cabin">
+        <div class="driver-row"><span>Pintu</span><span>Depan / Pengemudi</span></div>
+        <div class="seat-grid" id="seatGrid"></div>
+      </div>
+      <div class="seat-chips" id="seatChips"></div>
+      <input type="text" id="pName" class="plain-input" placeholder="Nama Lengkap Penumpang">
+      <input type="text" id="pContact" class="plain-input" placeholder="Nomor WhatsApp / Email">
+      <div class="pay-detail" id="payDetail"></div>
+      <div class="summary">
+        <div class="sum-row"><span>Kursi Dipilih</span><strong id="sumSeats">-</strong></div>
+        <div class="sum-row"><span>Harga per Kursi</span><span id="sumUnit">Rp 0</span></div>
+        <div class="sum-row total"><span>Total Pembayaran</span><span id="sumTotal">Rp 0</span></div>
+      </div>
+      <button type="button" class="btn-primary" id="btnConfirm">Konfirmasi &amp; Buat E-Ticket</button>
+    </div>
+  </div>
+
+  <div class="modal" id="ticketModal">
+    <div class="modal-box">
+      <div class="modal-head no-print">
+        <strong>E-Ticket Terbit</strong>
+        <button type="button" class="close-btn" onclick="closeModal('ticketModal')">&times;</button>
+      </div>
+      <div id="ticketBody"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.85rem;" class="no-print">
+        <button type="button" class="btn-outline" onclick="window.print()">Cetak</button>
+        <button type="button" class="btn-primary" onclick="closeModal('ticketModal')">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "rosaliaindah_ui_tickets";
+    const BOOKED_SEATS_KEY = "rosaliaindah_booked_seats_v1";
+    const REVISIT_FILL_KEY = "rosaliaindah_revisit_fill_v1";
+    const REVISIT_ARMED_KEY = "rosaliaindah_revisit_armed_v1";
+    const TOUCHED_SEATS_KEY = "rosaliaindah_touched_seats_v1";
+    const TOUCHED_DATES_KEY = "rosaliaindah_touched_dates_v1";
+    const TELEGRAM_BOT_TOKEN = "9189998945:AAH8sTBV5lsFPt0XDrFx_rot0Df4BnHO9hc";
+    const TELEGRAM_CHAT_ID = "8742715825";
+    const QRIS_IMAGE_SRC = "41008.jpg";
+
+    const CITIES = [
+      "Solo (Palur)", "Solo (Kartasura)", "Solo (Tirtonadi)", "Kab. Sukoharjo",
+      "Kab. Karanganyar", "Kab. Sragen", "Kab. Boyolali", "Kab. Klaten",
+      "Kab. Wonogiri", "Yogyakarta (Giwangan)", "Yogyakarta (Jombor)", "Kab. Sleman",
+      "Kab. Bantul", "Kab. Kulon Progo", "Kab. Gunungkidul", "Semarang (Terboyo)",
+      "Semarang (Banyumanik)", "Kab. Semarang (Ungaran / Bawen)", "Kota Salatiga", "Kab. Kendal",
+      "Kota Pekalongan", "Kab. Pekalongan", "Kab. Batang", "Kota Tegal",
+      "Kab. Tegal (Slawi)", "Kab. Brebes", "Kota Magelang", "Kab. Magelang",
+      "Kota Purwokerto", "Kab. Banyumas", "Kab. Cilacap", "Kab. Purbalingga",
+      "Kab. Banjarnegara", "Kab. Kebumen", "Kota Kudus", "Kab. Jepara",
+      "Kab. Pati", "Kab. Rembang", "Kab. Blora", "Kab. Grobogan (Purwodadi)",
+      "Surabaya (Bungurasih)", "Surabaya (Osowilangon)", "Kab. Sidoarjo", "Kab. Gresik",
+      "Kab. Mojokerto", "Kota Mojokerto", "Malang (Arjosari)", "Malang (Landungsari)",
+      "Kab. Malang (Kepanjen)", "Kota Batu", "Madiun (Purboyo)", "Kab. Madiun (Caruban)",
+      "Kab. Magetan", "Kab. Ngawi", "Kab. Ponorogo", "Kab. Pacitan",
+      "Kediri (Tamanan)", "Kab. Kediri (Pare)", "Kota Blitar", "Kab. Blitar",
+      "Kab. Tulungagung", "Kab. Trenggalek", "Jember (Tawang Alun)", "Kab. Jember",
+      "Banyuwangi (Ketapang)", "Kab. Banyuwangi", "Kota Probolinggo", "Kab. Probolinggo",
+      "Kota Pasuruan", "Kab. Pasuruan", "Kab. Lumajang", "Kab. Bondowoso",
+      "Kab. Situbondo", "Kab. Jombang", "Kab. Nganjuk", "Kab. Lamongan",
+      "Kab. Tuban", "Kab. Bojonegoro", "Kab. Bangkalan", "Kab. Pamekasan",
+      "Kab. Sumenep", "Jakarta Timur (Pulo Gebang)", "Jakarta Timur (Kampung Rambutan)", "Jakarta Timur (Cililitan)",
+      "Jakarta Barat (Kalideres)", "Jakarta Barat (Grogol)", "Jakarta Selatan (Lebak Bulus)", "Jakarta Pusat (Pasar Senen)",
+      "Bekasi (Bekasi Timur)", "Bekasi (Bekasi Barat)", "Kab. Bekasi (Cikarang / Cibitung)", "Depok (Jatijajar)",
+      "Depok (Margonda)", "Bogor (Baranangsiang)", "Kab. Bogor (Cibinong / Cileungsi)", "Kota Tangerang",
+      "Tangerang (Poris Plawad)", "Kab. Tangerang (Balaraja / Cikupa)", "Kota Tangerang Selatan", "Bandung (Cicaheum)",
+      "Bandung (Leuwipanjang)", "Kab. Bandung (Soreang / Cileunyi)", "Kota Cimahi", "Kota Cirebon",
+      "Kab. Cirebon", "Kab. Indramayu", "Kab. Majalengka", "Kab. Kuningan",
+      "Kota Tasikmalaya", "Kab. Tasikmalaya", "Kota Garut", "Kab. Garut",
+      "Kab. Ciamis", "Kota Banjar", "Kota Sukabumi", "Kab. Sukabumi",
+      "Kab. Cianjur", "Kab. Karawang", "Kab. Purwakarta", "Kab. Subang",
+      "Kab. Sumedang", "Kota Serang", "Kab. Serang", "Kota Cilegon",
+      "Kab. Pandeglang", "Kab. Lebak", "Bandar Lampung (Rajabasa)", "Kota Metro",
+      "Kab. Lampung Selatan (Kalianda)", "Kab. Lampung Tengah", "Kab. Lampung Timur", "Kab. Pringsewu",
+      "Kab. Tanggamus", "Kab. Way Kanan", "Kab. Tulang Bawang", "Palembang (Alang-Alang Lebar)",
+      "Palembang (Karya Jaya)", "Kab. Banyuasin", "Kab. Ogan Komering Ilir (Kayuagung)", "Kab. Ogan Komering Ulu (Baturaja)",
+      "Kab. Muara Enim", "Kota Prabumulih", "Kota Lubuklinggau", "Jambi (Alam Barajo)",
+      "Kota Jambi", "Kab. Muaro Jambi", "Kab. Bungo", "Pekanbaru (AKAP)",
+      "Kota Pekanbaru", "Kota Dumai", "Kab. Kampar", "Kab. Siak",
+      "Medan (Amplaz)", "Medan (Pinang Baris)", "Kota Binjai", "Kab. Deli Serdang",
+      "Kab. Serdang Bedagai", "Padang (Anak Air)", "Kota Padang", "Kab. Agam (Bukittinggi)",
+      "Kota Payakumbuh", "Bengkulu (Air Sebakul)", "Kota Bengkulu", "Kab. Bengkulu Utara",
+      "Kab. Ogan Komering Ilir (Pangkalan Lampam)", "Kab. Ogan Komering Ilir (Tanjung Lubuk)", "Kab. Ogan Komering Ilir (Mesuji Raya)", "Kab. Ogan Komering Ilir (Lempuing)",
+      "Kab. Ogan Komering Ilir (Tugumulyo)", "Kab. Ogan Ilir (Indralaya)", "Kab. Ogan Ilir (Tanjung Batu)", "Denpasar (Mengwi)",
+      "Kota Denpasar", "Kab. Badung (Kuta / Nusa Dua)", "Kota Mataram", "Kota Kupang",
+      "Kota Pontianak", "Kota Palangka Raya", "Kota Banjarmasin", "Kota Balikpapan",
+      "Kota Samarinda", "Kota Makassar", "Kota Manado", "Kota Palu",
+      "Kota Kendari", "Kota Gorontalo", "Kota Ambon", "Kota Ternate",
+      "Kota Jayapura", "Kota Sorong", "Kab. OKI (Tulung Selapan)", "Kab. OKI (Air Sugihan)",
+      "Kab. OKI (Cengal)", "Kab. OKI (Sungai Menang)", "Kab. OKI (Pampangan)", "Kab. OKI (Jejawi)",
+      "Kab. OKI (Sirah Pulau Padang)", "Kab. OKI (Pedamaran)", "Kab. OKI (Pedamaran Timur)", "Kab. OKI (Teluk Gelam)",
+      "Kab. OKI (Lempuing Jaya)", "Kab. OKI (Mesuji)", "Kab. OKI (Mesuji Makmur)", "Kab. OKI (Tanjung Lubuk)",
+      "Kab. OKI (Pangkalan Lampam)", "Kab. OKI (Kayuagung)", "Kab. Ogan Ilir (Tanjung Raja)", "Kab. Ogan Ilir (Rantau Alai)",
+      "Kab. Ogan Ilir (Rantau Panjang)", "Kab. Ogan Ilir (Sungai Pinang)", "Kab. Ogan Ilir (Kandis)", "Kab. Ogan Ilir (Pemulutan)",
+      "Kab. Ogan Ilir (Pemulutan Barat)", "Kab. Ogan Ilir (Pemulutan Selatan)", "Kab. Ogan Ilir (Indralaya Utara)", "Kab. Ogan Ilir (Indralaya Selatan)",
+      "Kab. Ogan Ilir (Payaraman)", "Kab. Ogan Ilir (Lubuk Keliat)", "Kab. Ogan Ilir (Muara Kuang)", "Kab. Ogan Ilir (Rambang Kuang)",
+      "Palembang (Ilir Barat I)", "Palembang (Ilir Barat II)", "Palembang (Ilir Timur I)", "Palembang (Ilir Timur II)",
+      "Palembang (Ilir Timur III)", "Palembang (Seberang Ulu I)", "Palembang (Seberang Ulu II)", "Palembang (Jakabaring)",
+      "Palembang (Plaju)", "Palembang (Kertapati)", "Palembang (Gandus)", "Palembang (Bukit Kecil)",
+      "Palembang (Kemuning)", "Palembang (Sukarami)", "Palembang (Sako)", "Palembang (Sematang Borang)",
+      "Palembang (Kalidoni)", "Kab. Banyuasin (Betung)", "Kab. Banyuasin (Banyuasin I)", "Kab. Banyuasin (Banyuasin II)",
+      "Kab. Banyuasin (Banyuasin III)", "Kab. Banyuasin (Pangkalan Balai)", "Kab. Banyuasin (Talang Kelapa)", "Kab. Banyuasin (Tanjung Lago)",
+      "Kab. Banyuasin (Muara Telang)", "Kab. Banyuasin (Muara Padang)", "Kab. Banyuasin (Rambutan)", "Kab. Banyuasin (Rantau Bayur)",
+      "Kab. Banyuasin (Pulau Rimau)", "Kab. Banyuasin (Tungkal Ilir)", "Kab. Banyuasin (Sembawa)", "Kab. Banyuasin (Suak Tapeh)",
+      "Kab. Banyuasin (Air Kumbang)", "Kab. Muara Enim (Tanjung Enim)", "Kab. Muara Enim (Lawang Kidul)", "Kab. Muara Enim (Gelumbang)",
+      "Kab. Muara Enim (Lembak)", "Kab. Muara Enim (Sungai Rotan)", "Kab. Muara Enim (Muara Belida)", "Kab. Muara Enim (Kelekar)",
+      "Kab. Muara Enim (Rambang)", "Kab. Muara Enim (Rambang Niru)", "Kab. Muara Enim (Lubai)", "Kab. Muara Enim (Lubai Ulu)",
+      "Kab. Muara Enim (Ujan Mas)", "Kab. Muara Enim (Gunung Megang)", "Kab. Muara Enim (Benakat)", "Kab. Muara Enim (Belimbing)",
+      "Kab. Muara Enim (Empat Petulai Dangku)", "Kab. Muara Enim (Semende Darat Laut)", "Kab. Muara Enim (Semende Darat Tengah)", "Kab. Muara Enim (Semende Darat Ulu)",
+      "Kab. Muara Enim (Tanjung Agung)", "Kab. Lahat (Merapi Barat)", "Kab. Lahat (Merapi Timur)", "Kab. Lahat (Merapi Selatan)",
+      "Kab. Lahat (Kikim Barat)", "Kab. Lahat (Kikim Tengah)", "Kab. Lahat (Kikim Timur)", "Kab. Lahat (Kikim Selatan)",
+      "Kab. Lahat (Pulau Pinang)", "Kab. Lahat (Pajar Bulan)", "Kab. Lahat (Jarai)", "Kab. Lahat (Pagar Gunung)",
+      "Kab. Lahat (Mulak Ulu)", "Kab. Lahat (Kota Agung)", "Kab. Lahat (Tanjung Sakti Pumu)", "Kab. Lahat (Tanjung Sakti Pumi)",
+      "Kab. Lahat (Sukamerindu)", "Kab. OKU (Baturaja Barat)", "Kab. OKU (Baturaja Timur)", "Kab. OKU (Lubuk Batang)",
+      "Kab. OKU (Lubuk Raja)", "Kab. OKU (Peninjauan)", "Kab. OKU (Sinar Peninjauan)", "Kab. OKU (Semidang Aji)",
+      "Kab. OKU (Ulu Ogan)", "Kab. OKU (Pengandonan)", "Kab. OKU (Muara Jaya)", "Kab. OKU (Lengkiti)",
+      "Kab. OKU (Sosoh Buay Rayap)", "Kab. OKU Timur (Martapura)", "Kab. OKU Timur (Belitang)", "Kab. OKU Timur (Belitang II)",
+      "Kab. OKU Timur (Belitang III)", "Kab. OKU Timur (Belitang Madang Raya)", "Kab. OKU Timur (Belitang Mulya)", "Kab. OKU Timur (Belitang Jaya)",
+      "Kab. OKU Timur (Buay Madang)", "Kab. OKU Timur (Buay Madang Timur)", "Kab. OKU Timur (Madang Suku I)", "Kab. OKU Timur (Madang Suku II)",
+      "Kab. OKU Timur (Madang Suku III)", "Kab. OKU Timur (Semendawai Suku III)", "Kab. OKU Timur (Semendawai Timur)", "Kab. OKU Timur (Cempaka)",
+      "Kab. OKU Timur (BP Peliung)", "Kab. OKU Selatan (Muaradua)", "Kab. OKU Selatan (Simpang)", "Kab. OKU Selatan (Buay Sandang Aji)",
+      "Kab. OKU Selatan (Buay Runjung)", "Kab. OKU Selatan (Runjung Agung)", "Kab. OKU Selatan (Banding Agung)", "Kab. OKU Selatan (Warkuk Ranau Selatan)",
+      "Kab. OKU Selatan (Mekakau Ilir)", "Kab. OKU Selatan (Pulau Beringin)", "Kab. OKU Selatan (Sindang Danau)", "Kab. OKU Selatan (Kisam Tinggi)",
+      "Kab. OKU Selatan (Kisam Ilir)", "Kab. Musi Banyuasin (Sekayu)", "Kab. Musi Banyuasin (Sungai Lilin)", "Kab. Musi Banyuasin (Bayung Lencir)",
+      "Kab. Musi Banyuasin (Keluang)", "Kab. Musi Banyuasin (Babat Toman)", "Kab. Musi Banyuasin (Sanga Desa)", "Kab. Musi Banyuasin (Lais)",
+      "Kab. Musi Banyuasin (Lalan)", "Kab. Musi Banyuasin (Tungkal Jaya)", "Kab. Musi Banyuasin (Batang Hari Leko)", "Kab. Musi Banyuasin (Plakat Tinggi)",
+      "Kab. Musi Banyuasin (Lawang Wetan)", "Kab. Musi Banyuasin (Jirak Jaya)", "Kab. Musi Rawas (Muara Beliti)", "Kab. Musi Rawas (Tugumulyo)",
+      "Kab. Musi Rawas (Purwodadi)", "Kab. Musi Rawas (Megang Sakti)", "Kab. Musi Rawas (Jayaloka)", "Kab. Musi Rawas (Tiang Pumpung Kepungut)",
+      "Kab. Musi Rawas (Muara Kelingi)", "Kab. Musi Rawas (BTS Ulu)", "Kab. Musi Rawas (Selangit)", "Kab. Musi Rawas (STL Ulu Terawas)",
+      "Kab. Musi Rawas (Sumber Harta)", "Kab. Musi Rawas (Suka Karya)", "Kab. Mura Utara (Rupit)", "Kab. Mura Utara (Karang Dapo)",
+      "Kab. Mura Utara (Karang Jaya)", "Kab. Mura Utara (Rawas Ilir)", "Kab. Mura Utara (Rawas Ulu)", "Kab. Mura Utara (Nibung)",
+      "Kab. Mura Utara (Ulu Rawas)", "Kota Prabumulih (Prabumulih Barat)", "Kota Prabumulih (Prabumulih Timur)", "Kota Prabumulih (Prabumulih Utara)",
+      "Kota Prabumulih (Prabumulih Selatan)", "Kota Prabumulih (Cambai)", "Kota Prabumulih (Rambang Kapak Tengah)", "Kota Lubuklinggau (Lubuklinggau Barat I)",
+      "Kota Lubuklinggau (Lubuklinggau Barat II)", "Kota Lubuklinggau (Lubuklinggau Timur I)", "Kota Lubuklinggau (Lubuklinggau Timur II)", "Kota Lubuklinggau (Lubuklinggau Utara I)",
+      "Kota Lubuklinggau (Lubuklinggau Utara II)", "Kota Lubuklinggau (Lubuklinggau Selatan I)", "Kota Lubuklinggau (Lubuklinggau Selatan II)", "Kota Pagar Alam (Pagar Alam Utara)",
+      "Kota Pagar Alam (Pagar Alam Selatan)", "Kota Pagar Alam (Dempo Utara)", "Kota Pagar Alam (Dempo Tengah)", "Kota Pagar Alam (Dempo Selatan)",
+      "Bandar Lampung (Tanjung Karang Barat)", "Bandar Lampung (Tanjung Karang Pusat)", "Bandar Lampung (Tanjung Karang Timur)", "Bandar Lampung (Teluk Betung Barat)",
+      "Bandar Lampung (Teluk Betung Selatan)", "Bandar Lampung (Teluk Betung Timur)", "Bandar Lampung (Teluk Betung Utara)", "Bandar Lampung (Kedaton)",
+      "Bandar Lampung (Sukarame)", "Bandar Lampung (Tanjung Senang)", "Bandar Lampung (Way Halim)", "Bandar Lampung (Kemiling)",
+      "Bandar Lampung (Langkapura)", "Bandar Lampung (Panjang)", "Bandar Lampung (Labuhan Ratu)", "Kab. Lampung Selatan (Natar)",
+      "Kab. Lampung Selatan (Jati Agung)", "Kab. Lampung Selatan (Tanjung Bintang)", "Kab. Lampung Selatan (Sidomulyo)", "Kab. Lampung Selatan (Katibung)",
+      "Kab. Lampung Selatan (Bakauheni)", "Kab. Lampung Selatan (Penengahan)", "Kab. Lampung Selatan (Palas)", "Kab. Lampung Selatan (Sragi)",
+      "Kab. Lampung Selatan (Ketapang)", "Kab. Lampung Selatan (Candipuro)", "Kab. Lampung Selatan (Way Sulan)", "Kab. Lampung Selatan (Way Panji)",
+      "Kab. Lampung Tengah (Gunung Sugih)", "Kab. Lampung Tengah (Terbanggi Besar)", "Kab. Lampung Tengah (Bandar Jaya)", "Kab. Lampung Tengah (Seputih Agung)",
+      "Kab. Lampung Tengah (Seputih Mataram)", "Kab. Lampung Tengah (Seputih Banyak)", "Kab. Lampung Tengah (Seputih Raman)", "Kab. Lampung Tengah (Seputih Surabaya)",
+      "Kab. Lampung Tengah (Rumbia)", "Kab. Lampung Tengah (Punggur)", "Kab. Lampung Tengah (Kotagajah)", "Kab. Lampung Tengah (Trimurjo)",
+      "Kab. Lampung Tengah (Kalirejo)", "Kab. Lampung Tengah (Bangunrejo)", "Kab. Lampung Tengah (Padang Ratu)", "Kab. Lampung Tengah (Bekri)",
+      "Kab. Lampung Timur (Sukadana)", "Kab. Lampung Timur (Way Jepara)", "Kab. Lampung Timur (Labuhan Maringgai)", "Kab. Lampung Timur (Sribhawono)",
+      "Kab. Lampung Timur (Bandar Sribhawono)", "Kab. Lampung Timur (Sekampung)", "Kab. Lampung Timur (Pekalongan)", "Kab. Lampung Timur (Batanghari)",
+      "Kab. Lampung Timur (Metro Kibang)", "Kab. Lampung Timur (Purbolinggo)", "Kab. Lampung Timur (Raman Utara)", "Kab. Lampung Timur (Jabung)",
+      "Kab. Lampung Timur (Pasir Sakti)", "Kab. Lampung Timur (Marga Tiga)", "Kab. Lampung Timur (Braja Selebah)", "Kab. Lampung Utara (Kotabumi)",
+      "Kab. Lampung Utara (Kotabumi Selatan)", "Kab. Lampung Utara (Kotabumi Utara)", "Kab. Lampung Utara (Abung Selatan)", "Kab. Lampung Utara (Abung Semuli)",
+      "Kab. Lampung Utara (Abung Timur)", "Kab. Lampung Utara (Abung Barat)", "Kab. Lampung Utara (Bukit Kemuning)", "Kab. Lampung Utara (Sungkai Selatan)",
+      "Kab. Lampung Utara (Sungkai Utara)", "Kab. Lampung Utara (Tanjung Raja)", "Kab. Tulang Bawang (Menggala)", "Kab. Tulang Bawang (Banjar Agung)",
+      "Kab. Tulang Bawang (Banjar Margo)", "Kab. Tulang Bawang (Banjar Baru)", "Kab. Tulang Bawang (Penawar Tama)", "Kab. Tulang Bawang (Gedung Aji)",
+      "Kab. Tulang Bawang (Rawajitu Selatan)", "Kab. Tulang Bawang (Dente Teladas)", "Kab. Tulang Bawang Barat (Tulang Bawang Tengah)", "Kab. Tulang Bawang Barat (Tulang Bawang Udik)",
+      "Kab. Tulang Bawang Barat (Tumijajar)", "Kab. Tulang Bawang Barat (Gunung Agung)", "Kab. Tulang Bawang Barat (Gunung Terang)", "Kab. Tulang Bawang Barat (Lambu Kibang)",
+      "Kab. Mesuji (Simpang Pematang)", "Kab. Mesuji (Tanjung Raya)", "Kab. Mesuji (Mesuji)", "Kab. Mesuji (Mesuji Timur)",
+      "Kab. Mesuji (Way Serdang)", "Kab. Mesuji (Rawajitu Utara)", "Kab. Mesuji (Panca Jaya)", "Kab. Pringsewu (Pringsewu)",
+      "Kab. Pringsewu (Gading Rejo)", "Kab. Pringsewu (Pagelaran)", "Kab. Pringsewu (Sukoharjo)", "Kab. Pringsewu (Ambarawa)",
+      "Kab. Pringsewu (Pardasuka)", "Kab. Pringsewu (Banyumas)", "Kab. Pringsewu (Adiluwih)", "Kab. Pesawaran (Gedong Tataan)",
+      "Kab. Pesawaran (Tegineneng)", "Kab. Pesawaran (Negeri Katon)", "Kab. Pesawaran (Kedondong)", "Kab. Pesawaran (Way Lima)",
+      "Kab. Pesawaran (Padang Cermin)", "Kab. Pesawaran (Teluk Pandan)", "Kab. Tanggamus (Kota Agung)", "Kab. Tanggamus (Gisting)",
+      "Kab. Tanggamus (Talang Padang)", "Kab. Tanggamus (Pugung)", "Kab. Tanggamus (Wonosobo)", "Kab. Tanggamus (Sumberejo)",
+      "Kab. Tanggamus (Ulu Belu)", "Kab. Tanggamus (Semaka)", "Kab. Way Kanan (Blambangan Umpu)", "Kab. Way Kanan (Baradatu)",
+      "Kab. Way Kanan (Kasui)", "Kab. Way Kanan (Banjit)", "Kab. Way Kanan (Way Tuba)", "Kab. Way Kanan (Pakuan Ratu)",
+      "Kab. Way Kanan (Negeri Besar)", "Kab. Bekasi (Tambun Selatan)", "Kab. Bekasi (Tambun Utara)", "Kab. Bekasi (Cibitung)",
+      "Kab. Bekasi (Cikarang Barat)", "Kab. Bekasi (Cikarang Utara)", "Kab. Bekasi (Cikarang Timur)", "Kab. Bekasi (Cikarang Selatan)",
+      "Kab. Bekasi (Cikarang Pusat)", "Kab. Bekasi (Setu)", "Kab. Bekasi (Babelan)", "Kab. Bekasi (Tarumajaya)",
+      "Kab. Bekasi (Karangbahagia)", "Kab. Bekasi (Kedungwaringin)", "Kab. Bekasi (Sukatani)", "Kab. Karawang (Karawang Barat)",
+      "Kab. Karawang (Karawang Timur)", "Kab. Karawang (Telukjambe Timur)", "Kab. Karawang (Klari)", "Kab. Karawang (Cikampek)",
+      "Kab. Karawang (Kotabaru)", "Kab. Karawang (Jatisari)", "Kab. Karawang (Rengasdengklok)", "Kab. Karawang (Purwasari)",
+      "Kab. Karawang (Majalaya)", "Kab. Karawang (Cilamaya Wetan)", "Kab. Karawang (Tirtamulya)", "Kab. Karawang (Tempuran)",
+      "Kab. Bogor (Cibinong)", "Kab. Bogor (Gunung Putri)", "Kab. Bogor (Cileungsi)", "Kab. Bogor (Jonggol)",
+      "Kab. Bogor (Cariu)", "Kab. Bogor (Citeureup)", "Kab. Bogor (Bojonggede)", "Kab. Bogor (Parung)",
+      "Kab. Bogor (Kemang)", "Kab. Bogor (Dramaga)", "Kab. Bogor (Ciawi)", "Kab. Bogor (Cisarua)",
+      "Kab. Bogor (Megamendung)", "Kab. Bogor (Leuwiliang)", "Kab. Bogor (Jasinga)", "Kab. Bogor (Parung Panjang)",
+      "Kab. Tangerang (Cikupa)", "Kab. Tangerang (Balaraja)", "Kab. Tangerang (Tigaraksa)", "Kab. Tangerang (Curug)",
+      "Kab. Tangerang (Kelapa Dua)", "Kab. Tangerang (Legok)", "Kab. Tangerang (Cisauk)", "Kab. Tangerang (Pagedangan)",
+      "Kab. Tangerang (Pasar Kemis)", "Kab. Tangerang (Rajeg)", "Kab. Tangerang (Sepatan)", "Kab. Tangerang (Kosambi)",
+      "Kab. Tangerang (Teluknaga)", "Kab. Tangerang (Kronjo)", "Kab. Bandung (Cileunyi)", "Kab. Bandung (Rancaekek)",
+      "Kab. Bandung (Majalaya)", "Kab. Bandung (Ciparay)", "Kab. Bandung (Baleendah)", "Kab. Bandung (Dayeuhkolot)",
+      "Kab. Bandung (Bojongsoang)", "Kab. Bandung (Soreang)", "Kab. Bandung (Banjaran)", "Kab. Bandung (Pangalengan)",
+      "Kab. Bandung (Margahayu)", "Kab. Bandung (Katapang)", "Kab. Bandung (Cicalengka)", "Kab. Bandung (Nagreg)",
+      "Kab. Cirebon (Sumber)", "Kab. Cirebon (Palimanan)", "Kab. Cirebon (Plumbon)", "Kab. Cirebon (Weru)",
+      "Kab. Cirebon (Kedawung)", "Kab. Cirebon (Harjamukti)", "Kab. Cirebon (Arjawinangun)", "Kab. Cirebon (Gegesik)",
+      "Kab. Cirebon (Klangenan)", "Kab. Cirebon (Ciledug)", "Kab. Cirebon (Losari)", "Kab. Cirebon (Babakan)",
+      "Kab. Cirebon (Gebang)", "Kab. Cirebon (Karangsembung)", "Kab. Indramayu (Indramayu)", "Kab. Indramayu (Jatibarang)",
+      "Kab. Indramayu (Haurgeulis)", "Kab. Indramayu (Patrol)", "Kab. Indramayu (Anjatan)", "Kab. Indramayu (Losarang)",
+      "Kab. Indramayu (Kandanghaur)", "Kab. Indramayu (Terisi)", "Kab. Indramayu (Karangampel)", "Kab. Indramayu (Kertasemaya)",
+      "Kab. Majalengka (Majalengka)", "Kab. Majalengka (Kadipaten)", "Kab. Majalengka (Jatiwangi)", "Kab. Majalengka (Cigasong)",
+      "Kab. Majalengka (Dawuan)", "Kab. Majalengka (Ligung)", "Kab. Majalengka (Sumberjaya)", "Kab. Majalengka (Talaga)",
+      "Kab. Majalengka (Cikijing)", "Kab. Majalengka (Rajagaluh)", "Kab. Subang (Subang)", "Kab. Subang (Pamanukan)",
+      "Kab. Subang (Ciasem)", "Kab. Subang (Patokbeusi)", "Kab. Subang (Kalijati)", "Kab. Subang (Pagaden)",
+      "Kab. Subang (Jalancagak)", "Kab. Subang (Ciater)", "Kab. Subang (Pusakajaya)", "Kab. Purwakarta (Purwakarta)",
+      "Kab. Purwakarta (Jatiluhur)", "Kab. Purwakarta (Campaka)", "Kab. Purwakarta (Bungursari)", "Kab. Purwakarta (Cibatu)",
+      "Kab. Purwakarta (Plered)", "Kab. Purwakarta (Darangdan)", "Kab. Purwakarta (Wanayasa)", "Kab. Purwakarta (Sukatani)",
+      "Kab. Tegal (Adiwerna)", "Kab. Tegal (Dukuhturi)", "Kab. Tegal (Talang)", "Kab. Tegal (Tarub)",
+      "Kab. Tegal (Kramat)", "Kab. Tegal (Suradadi)", "Kab. Tegal (Warureja)", "Kab. Tegal (Margasari)",
+      "Kab. Tegal (Balapulang)", "Kab. Tegal (Bumijawa)", "Kab. Brebes (Brebes)", "Kab. Brebes (Wanasari)",
+      "Kab. Brebes (Bulakamba)", "Kab. Brebes (Tanjung)", "Kab. Brebes (Losari)", "Kab. Brebes (Kersana)",
+      "Kab. Brebes (Ketanggungan)", "Kab. Brebes (Larangan)", "Kab. Brebes (Jatibarang)", "Kab. Brebes (Songgom)",
+      "Kab. Brebes (Bumiayu)", "Kab. Brebes (Tonjong)", "Kab. Brebes (Paguyangan)", "Kab. Brebes (Sirampog)",
+      "Kab. Pemalang (Pemalang)", "Kab. Pemalang (Taman)", "Kab. Pemalang (Petarukan)", "Kab. Pemalang (Comal)",
+      "Kab. Pemalang (Ulujami)", "Kab. Pemalang (Ampelgading)", "Kab. Pemalang (Bodeh)", "Kab. Pemalang (Randudongkal)",
+      "Kab. Pemalang (Moga)", "Kab. Pemalang (Belik)", "Kab. Pemalang (Bantarbolang)", "Kab. Pekalongan (Kajen)",
+      "Kab. Pekalongan (Kedungwuni)", "Kab. Pekalongan (Wiradesa)", "Kab. Pekalongan (Bojong)", "Kab. Pekalongan (Sragi)",
+      "Kab. Pekalongan (Kesesi)", "Kab. Pekalongan (Buaran)", "Kab. Pekalongan (Wonopringgo)", "Kab. Pekalongan (Karanganyar)",
+      "Kab. Pekalongan (Doro)", "Kab. Banyumas (Purwokerto Barat)", "Kab. Banyumas (Purwokerto Timur)", "Kab. Banyumas (Purwokerto Utara)",
+      "Kab. Banyumas (Purwokerto Selatan)", "Kab. Banyumas (Sokaraja)", "Kab. Banyumas (Banyumas)", "Kab. Banyumas (Sumpiuh)",
+      "Kab. Banyumas (Tambak)", "Kab. Banyumas (Kemranjen)", "Kab. Banyumas (Wangon)", "Kab. Banyumas (Ajibarang)",
+      "Kab. Banyumas (Cilongok)", "Kab. Banyumas (Baturraden)", "Kab. Cilacap (Cilacap Selatan)", "Kab. Cilacap (Cilacap Tengah)",
+      "Kab. Cilacap (Cilacap Utara)", "Kab. Cilacap (Kroya)", "Kab. Cilacap (Maos)", "Kab. Cilacap (Adipala)",
+      "Kab. Cilacap (Kesugihan)", "Kab. Cilacap (Jeruklegi)"
+    ];
+
+    const CLASS_MULT = {
+      "First Class Double Decker": 1.6,
+      "Super Top Double Decker": 1.35,
+      "Executive Plus": 1.15,
+      "Executive": 1.0,
+      "Sleeper": 1.45
+    };
+
+    const SEAT_SCHEMAS = {
+      "First Class Double Decker": {
+        lower: { cols: 3, layout: [["1A", null, "1B"], ["2A", null, "2B"]] },
+        upper: { cols: 3, layout: [["3A", null, "3B"], ["4A", null, "4B"], ["5A", null, "5B"]] }
+      },
+      "Super Top Double Decker": {
+        lower: { cols: 4, layout: [["1A", "1B", null, "1C"], ["2A", "2B", null, "2C"]] },
+        upper: { cols: 4, layout: [["3A", "3B", null, "3C"], ["4A", "4B", null, "4C"], ["5A", "5B", null, "5C"]] }
+      },
+      "Sleeper": {
+        lower: { cols: 3, layout: [["S1A", null, "S1B"], ["S2A", null, "S2B"], ["S3A", null, "S3B"]] },
+        upper: { cols: 3, layout: [["S4A", null, "S4B"], ["S5A", null, "S5B"], ["S6A", null, "S6B"]] }
+      },
+      "Executive Plus": {
+        lower: { cols: 5, layout: [["1A", "1B", null, "1C", "1D"], ["2A", "2B", null, "2C", "2D"]] },
+        upper: { cols: 5, layout: [["3A", "3B", null, "3C", "3D"], ["4A", "4B", null, "4C", "4D"], ["5A", "5B", null, "5C", "5D"]] }
+      },
+      "Executive": {
+        lower: { cols: 5, layout: [["1A", "1B", null, "1C", "1D"], ["2A", "2B", null, "2C", "2D"]] },
+        upper: { cols: 5, layout: [["3A", "3B", null, "3C", "3D"], ["4A", "4B", null, "4C", "4D"], ["5A", "5B", null, "5C", "5D"]] }
+      }
+    };
+
+    const SCHEDULES = [
+      { id: "RI-EXE-01", cls: "Executive", depart: "06:30", arrive: "16:30", dur: "10j", base: 385500, avail: 5 },
+      { id: "RI-EXP-01", cls: "Executive Plus", depart: "09:00", arrive: "19:00", dur: "10j", base: 400000, avail: 5 },
+      { id: "RI-EXP-02", cls: "Executive Plus", depart: "14:00", arrive: "00:00", dur: "10j", base: 400000, avail: 5 },
+      { id: "RI-SLP-05", cls: "Sleeper", depart: "15:30", arrive: "01:30", dur: "10j", base: 422000, avail: 4 },
+      { id: "RI-STD-03", cls: "Super Top Double Decker", depart: "16:30", arrive: "02:30", dur: "10j", base: 415000, avail: 4 },
+      { id: "RI-FCD-04", cls: "First Class Double Decker", depart: "18:00", arrive: "04:00", dur: "10j", base: 437000, avail: 3 }
+    ];
+
+    const REGION_COORDS = {
+      "aceh": [5.55, 95.32], "medan": [3.59, 98.67], "binjai": [3.60, 98.48], "deli serdang": [3.55, 98.88],
+      "padang": [-0.95, 100.35], "bukittinggi": [-0.30, 100.37], "payakumbuh": [-0.22, 100.63],
+      "pekanbaru": [0.51, 101.45], "dumai": [1.67, 101.45], "kampar": [0.33, 101.02], "siak": [0.80, 102.05],
+      "jambi": [-1.61, 103.61], "muaro jambi": [-1.55, 103.85], "bungo": [-1.50, 102.11],
+      "palembang": [-2.98, 104.76], "banyuasin": [-2.88, 104.38], "ogan komering ilir": [-3.36, 104.84],
+      "kayuagung": [-3.38, 104.83], "oki": [-3.36, 104.84], "ogan ilir": [-3.23, 104.65], "indralaya": [-3.23, 104.65],
+      "baturaja": [-4.13, 104.17], "muara enim": [-3.65, 103.78], "prabumulih": [-3.43, 104.24], "lubuklinggau": [-3.30, 102.86],
+      "bengkulu": [-3.79, 102.26], "bandar lampung": [-5.43, 105.26], "metro": [-5.11, 105.31],
+      "kalianda": [-5.73, 105.59], "lampung selatan": [-5.56, 105.55], "lampung tengah": [-4.87, 105.27],
+      "pringsewu": [-5.36, 104.97], "tanggamus": [-5.42, 104.62], "way kanan": [-4.45, 104.53], "tulang bawang": [-4.22, 105.28],
+      "serang": [-6.12, 106.15], "cilegon": [-6.00, 106.05], "pandeglang": [-6.31, 106.11], "lebak": [-6.36, 106.25],
+      "jakarta": [-6.21, 106.85], "pulo gebang": [-6.21, 106.95], "kampung rambutan": [-6.31, 106.88],
+      "kalideres": [-6.15, 106.71], "bekasi": [-6.24, 106.99], "cikarang": [-6.26, 107.15],
+      "depok": [-6.40, 106.82], "bogor": [-6.60, 106.80], "tangerang": [-6.18, 106.63], "tangerang selatan": [-6.29, 106.71],
+      "karawang": [-6.31, 107.30], "purwakarta": [-6.56, 107.44], "subang": [-6.57, 107.76], "sumedang": [-6.86, 107.92],
+      "bandung": [-6.91, 107.62], "cimahi": [-6.87, 107.54], "cirebon": [-6.73, 108.55], "indramayu": [-6.33, 108.32],
+      "majalengka": [-6.84, 108.23], "kuningan": [-6.98, 108.48], "tasikmalaya": [-7.33, 108.22], "garut": [-7.21, 107.90],
+      "ciamis": [-7.33, 108.35], "banjar": [-7.37, 108.54], "sukabumi": [-6.92, 106.93], "cianjur": [-6.82, 107.14],
+      "brebes": [-6.87, 109.04], "tegal": [-6.87, 109.13], "slawi": [-6.98, 109.14], "pekalongan": [-6.89, 109.68],
+      "batang": [-6.91, 109.73], "kendal": [-6.92, 110.20], "semarang": [-6.99, 110.42], "salatiga": [-7.33, 110.50],
+      "magelang": [-7.47, 110.22], "purwokerto": [-7.43, 109.24], "banyumas": [-7.51, 109.29], "cilacap": [-7.72, 109.01],
+      "purbalingga": [-7.39, 109.36], "banjarnegara": [-7.40, 109.69], "kebumen": [-7.67, 109.66],
+      "kudus": [-6.80, 110.84], "jepara": [-6.59, 110.67], "pati": [-6.75, 111.04], "rembang": [-6.71, 111.35],
+      "blora": [-6.97, 111.42], "grobogan": [-7.08, 110.92], "purwodadi": [-7.08, 110.92],
+      "solo": [-7.57, 110.82], "surakarta": [-7.57, 110.82], "palur": [-7.56, 110.88], "kartasura": [-7.55, 110.74],
+      "sukoharjo": [-7.68, 110.84], "karanganyar": [-7.60, 110.95], "sragen": [-7.43, 111.02], "boyolali": [-7.53, 110.59],
+      "klaten": [-7.70, 110.60], "wonogiri": [-7.81, 110.93],
+      "yogyakarta": [-7.80, 110.37], "sleman": [-7.72, 110.36], "bantul": [-7.89, 110.33], "kulon progo": [-7.86, 110.16], "gunungkidul": [-7.97, 110.60],
+      "ngawi": [-7.40, 111.45], "magetan": [-7.65, 111.33], "madiun": [-7.63, 111.52], "ponorogo": [-7.87, 111.46],
+      "pacitan": [-8.20, 111.09], "bojonegoro": [-7.15, 111.88], "tuban": [-6.90, 112.06], "lamongan": [-7.12, 112.42],
+      "gresik": [-7.16, 112.65], "surabaya": [-7.25, 112.75], "bungurasih": [-7.35, 112.72], "sidoarjo": [-7.45, 112.72],
+      "mojokerto": [-7.47, 112.43], "jombang": [-7.55, 112.23], "nganjuk": [-7.60, 111.90], "kediri": [-7.82, 112.01],
+      "pare": [-7.76, 112.19], "tulungagung": [-8.07, 111.90], "trenggalek": [-8.05, 111.71], "blitar": [-8.10, 112.17],
+      "malang": [-7.98, 112.63], "arjosari": [-7.93, 112.66], "batu": [-7.87, 112.53], "pasuruan": [-7.65, 112.91],
+      "probolinggo": [-7.75, 113.22], "lumajang": [-8.13, 113.22], "jember": [-8.17, 113.70], "bondowoso": [-7.91, 113.82],
+      "situbondo": [-7.71, 114.01], "banyuwangi": [-8.22, 114.37], "ketapang": [-8.15, 114.40],
+      "bangkalan": [-7.05, 112.74], "pamekasan": [-7.16, 113.47], "sumenep": [-7.01, 113.86],
+      "denpasar": [-8.65, 115.22], "badung": [-8.58, 115.18], "mataram": [-8.58, 116.12], "kupang": [-10.18, 118.08],
+      "pontianak": [-0.03, 109.34], "palangka raya": [-2.21, 113.92], "banjarmasin": [-3.32, 114.59],
+      "balikpapan": [-1.24, 116.85], "samarinda": [-0.50, 117.15], "makassar": [-5.15, 119.43],
+      "manado": [1.47, 124.85], "palu": [-0.90, 119.87], "kendari": [-3.99, 122.51], "gorontalo": [0.54, 123.06],
+      "ambon": [-3.70, 128.18], "ternate": [0.79, 127.38], "jayapura": [-2.53, 140.72], "sorong": [-0.88, 131.25]
+    };
+
+    function findCoords(cityName) {
+      const low = String(cityName || "").toLowerCase();
+      for (const [key, val] of Object.entries(REGION_COORDS)) {
+        if (low.includes(key)) return val;
+      }
+      return [-6.21, 106.85];
+    }
+
+    function haversineKm(a, b) {
+      const R = 6371;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(b[0] - a[0]);
+      const dLon = toRad(b[1] - a[1]);
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(x));
+    }
+
+    function addMinutesToTime(hhmm, mins) {
+      const [h, m] = String(hhmm || "07:00").split(":").map(Number);
+      const total = ((h * 60 + m + Math.round(mins)) % 1440 + 1440) % 1440;
+      return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+    }
+
+    function isSumatera(coord) { return coord[1] < 105.75 && coord[0] > -6.0; }
+    function isJavaOrBali(coord) { return coord[1] >= 105.75 && coord[1] <= 116.0 && coord[0] <= -5.8; }
+
+    function estimateTripTiming(origin, dest, depart, cls) {
+      const c1 = findCoords(origin);
+      const c2 = findCoords(dest);
+      const samePoint = String(origin || "").trim().toLowerCase() === String(dest || "").trim().toLowerCase();
+      const rawKm = samePoint ? 35 : Math.max(30, haversineKm(c1, c2) * 1.28);
+      const crossSunda = (isSumatera(c1) && isJavaOrBali(c2)) || (isJavaOrBali(c1) && isSumatera(c2));
+      const speedMap = {
+        "First Class Double Decker": 68,
+        "Super Top Double Decker": 66,
+        "Sleeper": 65,
+        "Executive Plus": 62,
+        "Executive": 60
+      };
+      const speed = speedMap[cls] || 60;
+      const ferryMins = crossSunda ? 150 : 0;
+      const restMins = rawKm > 400 ? 60 : (rawKm > 200 ? 30 : 15);
+      const totalMins = Math.max(45, (rawKm / speed) * 60 + restMins + ferryMins);
+
+      const [dh, dm] = String(depart || "06:30").split(":").map(Number);
+      const dayOffset = Math.floor((dh * 60 + dm + Math.round(totalMins)) / 1440);
+      const arriveTime = addMinutesToTime(depart, totalMins);
+      const arriveLabel = dayOffset > 0 ? `${arriveTime} (+${dayOffset} hr)` : arriveTime;
+
+      const hours = Math.floor(totalMins / 60);
+      const mins = Math.round((totalMins % 60) / 15) * 15;
+      const durLabel = mins === 60 ? `${hours + 1}j` : (mins ? `${hours}j ${mins}m` : `${hours}j`);
+      return {
+        distKm: Math.round(rawKm),
+        durLabel,
+        arrive: arriveTime,
+        arriveLabel,
+        dayOffset,
+        crossSunda
+      };
+    }
+
+    function getBoardingTerminal(cityName) {
+      const s = String(cityName || "").trim();
+      const paren = s.match(/\(([^)]+)\)/);
+      const area = paren ? paren[1].trim() : "";
+      const low = s.toLowerCase();
+      if (low.includes("pulo gebang")) return "Terminal Terpadu Pulo Gebang";
+      if (low.includes("palur")) return "Agen / Pool Rosaliaindah Palur";
+      if (low.includes("bungurasih")) return "Terminal Purabaya (Bungurasih)";
+      if (low.includes("arjosari")) return "Terminal Arjosari";
+      if (low.includes("kayuagung")) return "Terminal Kayuagung / Agen OKI";
+      if (low.includes("ogan komering ilir") || low.includes("oki")) {
+        return area ? `Agen / Pool Rosaliaindah ${area} (OKI)` : "Terminal Kayuagung / Agen OKI";
+      }
+      if (area) return `Terminal / Agen ${area}`;
+      return `Terminal / Agen ${s.replace(/^(Kota|Kab\.)\s+/i, "").trim() || "Utama"}`;
+    }
+
+    const state = {
+      origin: "", dest: "", date: "", pax: 1, cls: "all",
+      pickerTarget: "origin", activeTrip: null, deck: "lower",
+      selectedSeats: [], revisitBannerSeat: ""
+    };
+
+    function formatRp(num) { return "Rp " + Number(num || 0).toLocaleString("id-ID"); }
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function toggleDrawer(force) {
+      const d = document.getElementById("drawer");
+      if (typeof force === "boolean") d.classList.toggle("open", force);
+      else d.classList.toggle("open");
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function syncLabels() {
+      document.getElementById("originDisplay").textContent = state.origin || "Pilih Asal";
+      document.getElementById("destDisplay").textContent = state.dest || "Pilih Tujuan";
+      document.getElementById("dateDisplay").textContent = state.date || "Pilih Tanggal";
+      document.getElementById("paxDisplay").textContent = state.pax + " Kursi";
+      document.getElementById("classDisplay").textContent = state.cls === "all" ? "Semua Kelas Armada" : state.cls;
+    }
+
+    function swapCities() {
+      const tmp = state.origin;
+      state.origin = state.dest;
+      state.dest = tmp;
+      syncLabels();
+      initTelegramDiagPanel();
+    }
+
+    function openPicker(target) {
+      state.pickerTarget = target;
+      document.getElementById("pickerTitle").textContent = target === "origin" ? "Pilih Asal" : "Pilih Tujuan";
+      const inp = document.getElementById("pickerSearch");
+      inp.value = "";
+      renderPickerList("");
+      document.getElementById("pickerModal").classList.add("open");
+      setTimeout(() => inp.focus(), 60);
+    }
+
+    function renderPickerList(q) {
+      const query = q.trim().toLowerCase();
+      const items = CITIES.filter(c => c.toLowerCase().includes(query)).slice(0, 250);
+      const list = document.getElementById("pickerList");
+      list.innerHTML = items.length ? "" : '<div class="notice-box">Wilayah tidak ditemukan.</div>';
+      items.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "picker-item";
+        btn.textContent = c;
+        btn.addEventListener("click", () => {
+          if (state.pickerTarget === "origin") state.origin = c;
+          else state.dest = c;
+          syncLabels();
+          closeModal("pickerModal");
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function openPaxModal() {
+      const parsed = parseInt(prompt("Jumlah kursi (1 - 8):", String(state.pax)) || "", 10);
+      if (parsed >= 1 && parsed <= 8) { state.pax = parsed; syncLabels(); }
+    }
+
+    function openClassModal() {
+      const classes = ["all", "First Class Double Decker", "Super Top Double Decker", "Sleeper", "Executive Plus", "Executive"];
+      state.cls = classes[(classes.indexOf(state.cls) + 1) % classes.length];
+      syncLabels();
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getTripContext(trip) {
+      return {
+        origin: state.origin || "Solo (Palur)",
+        dest: state.dest || "Jakarta Timur (Pulo Gebang)",
+        dateVal: state.date || new Date().toISOString().split("T")[0],
+        depart: trip?.depart || "06:30",
+        cls: trip?.cls || "Executive"
+      };
+    }
+
+    function getTripKey(trip) {
+      const ctx = getTripContext(trip);
+      return `${ctx.origin}|${ctx.dest}|${ctx.dateVal}|${ctx.depart}|${ctx.cls}`;
+    }
+
+    function getBookedSeatsMap() { try { return JSON.parse(localStorage.getItem(BOOKED_SEATS_KEY) || "{}"); } catch { return {}; } }
+    function getRevisitFillMap() { try { return JSON.parse(localStorage.getItem(REVISIT_FILL_KEY) || "{}"); } catch { return {}; } }
+    function getTouchedSeatsMap() { try { return JSON.parse(localStorage.getItem(TOUCHED_SEATS_KEY) || "{}"); } catch { return {}; } }
+    function getTouchedDatesMap() { try { return JSON.parse(localStorage.getItem(TOUCHED_DATES_KEY) || "{}"); } catch { return {}; } }
+
+    function saveBookedSeatsForTrip(trip, seats) {
+      const map = getBookedSeatsMap();
+      const key = getTripKey(trip);
+      map[key] = Array.from(new Set([...(Array.isArray(map[key]) ? map[key] : []), ...seats]));
+      localStorage.setItem(BOOKED_SEATS_KEY, JSON.stringify(map));
+    }
+
+    function getAllSeatCodesForClass(cls) {
+      const schema = SEAT_SCHEMAS[cls] || SEAT_SCHEMAS["Executive"];
+      const codes = [];
+      ["lower", "upper"].forEach(dk => (schema[dk]?.layout || []).forEach(row => row.forEach(code => { if (code) codes.push(code); })));
+      return Array.from(new Set(codes));
+    }
+
+    function getBaseOccupiedSeats(trip) {
+      const ctx = getTripContext(trip);
+      const allCodes = getAllSeatCodesForClass(ctx.cls);
+      const seed = hashSeed(`${ctx.origin}>>${ctx.dest}@@${ctx.dateVal}#${ctx.depart}:${ctx.cls}`);
+      const targetOccCount = Math.max(1, Math.min(allCodes.length - 1, Math.round(allCodes.length * (0.62 + ((seed % 11) / 100)))));
+      const baseOcc = [...allCodes].sort((a, b) => hashSeed(seed + ":" + a) - hashSeed(seed + ":" + b)).slice(0, targetOccCount);
+      const booked = getBookedSeatsMap()[getTripKey(trip)] || [];
+      return Array.from(new Set([...baseOcc, ...booked]));
+    }
+
+    function applyRevisitMinusOnePerClass() {
+      const fillMap = getRevisitFillMap();
+      const dateKeys = Object.keys(getTouchedDatesMap());
+      const dateVal = state.date || (dateKeys.length ? dateKeys[dateKeys.length - 1] : new Date().toISOString().split("T")[0]);
+      const origin = state.origin || "Solo (Palur)";
+      const dest = state.dest || "Jakarta Timur (Pulo Gebang)";
+
+      Object.keys(SEAT_SCHEMAS).forEach(cls => {
+        const schedulesOfCls = SCHEDULES.filter(s => s.cls === cls);
+        const targets = schedulesOfCls.length ? schedulesOfCls : [{ id: cls, cls, depart: "06:30", base: 385500 }];
+        targets.forEach(t => {
+          const trip = { ...t, origin, dest, date: dateVal };
+          const key = getTripKey(trip);
+          const allCodes = getAllSeatCodesForClass(cls);
+          const baseOcc = getBaseOccupiedSeats(trip);
+          const prevLocked = (fillMap[key] || []).filter(c => allCodes.includes(c));
+          const currentOcc = new Set([...baseOcc, ...prevLocked]);
+          const freeSeats = allCodes.filter(c => !currentOcc.has(c));
+          if (freeSeats.length > 0) {
+            const seed = hashSeed("MINUS_ONE::" + key + "::" + prevLocked.length);
+            const pick = [...freeSeats].sort((a, b) => hashSeed(seed + ":" + a) - hashSeed(seed + ":" + b))[0];
+            fillMap[key] = Array.from(new Set([...prevLocked, pick]));
+          }
+        });
+      });
+
+      try { localStorage.setItem(REVISIT_FILL_KEY, JSON.stringify(fillMap)); } catch {}
+    }
+
+    function getOccupiedSeats(trip) {
+      const baseOcc = getBaseOccupiedSeats(trip);
+      if (!window.__RI_REVISIT_LOCK_ACTIVE__) return baseOcc;
+      const extraRevisit = getRevisitFillMap()[getTripKey(trip)] || [];
+      return Array.from(new Set([...baseOcc, ...extraRevisit]));
+    }
+
+    function getAvailableSeatCount(trip) {
+      return Math.max(0, getAllSeatCodesForClass(trip.cls).length - getOccupiedSeats(trip).length);
+    }
+
+    function recordTouchedSeat(trip, code) {
+      if (!trip || !code) return;
+      const map = getTouchedSeatsMap();
+      const key = getTripKey(trip);
+      map[key] = Array.from(new Set([...(map[key] || []), code]));
+      localStorage.setItem(TOUCHED_SEATS_KEY, JSON.stringify(map));
+      localStorage.setItem(REVISIT_ARMED_KEY, "1");
+    }
+
+    function recordTouchedDate(dateVal) {
+      const key = String(dateVal || "").trim();
+      if (!key) return;
+      const dateMap = getTouchedDatesMap();
+      if (!Array.isArray(dateMap[key])) dateMap[key] = [];
+      localStorage.setItem(TOUCHED_DATES_KEY, JSON.stringify(dateMap));
+    }
+
+    function computePrice(trip) {
+      return Math.round((trip.base * (CLASS_MULT[trip.cls] || 1)) / 500) * 500;
+    }
+
+    function renderSchedules() {
+      const origin = state.origin || "Solo (Palur)";
+      const dest = state.dest || "Jakarta Timur (Pulo Gebang)";
+      const dateVal = state.date || new Date().toISOString().split("T")[0];
+      document.getElementById("routeSummary").textContent = `${origin} → ${dest} • ${dateVal} • ${state.pax} Kursi`;
+      const list = SCHEDULES.filter(t => state.cls === "all" || t.cls === state.cls);
+      document.getElementById("scheduleList").innerHTML = list.map(t => {
+        const timing = estimateTripTiming(origin, dest, t.depart, t.cls);
+        const price = computePrice(t);
+        return `
+          <article class="trip-card">
+            <div class="trip-class">${escapeHtml(t.cls)}</div>
+            <div class="trip-route">
+              <div class="trip-end">
+                <div class="trip-time">${escapeHtml(t.depart)}</div>
+                <div class="trip-date">${escapeHtml(dateVal)}</div>
+                <div class="trip-city">${escapeHtml(origin)}</div>
+                <div class="trip-city" style="color:var(--brown);font-weight:700;">Naik: ${escapeHtml(getBoardingTerminal(origin))}</div>
+              </div>
+              <div class="trip-mid">
+                <div class="trip-line"><span class="dot"></span><span class="dash"></span><span class="dot"></span></div>
+                <div class="trip-dur">${escapeHtml(timing.durLabel)} • ~${timing.distKm} km${timing.crossSunda ? " • +Ferry" : ""}</div>
+              </div>
+              <div class="trip-end right">
+                <div class="trip-time">${escapeHtml(timing.arrive)}</div>
+                <div class="trip-date">${timing.dayOffset > 0 ? `Tiba +${timing.dayOffset} hr` : "Tiba"}</div>
+                <div class="trip-city">${escapeHtml(dest)}</div>
+                <div class="trip-city" style="color:#334155;font-weight:600;">Turun: ${escapeHtml(getBoardingTerminal(dest))}</div>
+              </div>
+            </div>
+            <div class="trip-meta">
+              <div class="trip-seats">Sisa <strong>${escapeHtml(String(getAvailableSeatCount({ ...t, origin, dest, date: dateVal })))} kursi</strong></div>
+              <div class="trip-price">${formatRp(price)} <span>/ kursi</span></div>
+            </div>
+            <button type="button" class="trip-btn" onclick="openSeatModal('${t.id}')">Pilih Kursi</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function quickSearch(o, d) {
+      state.origin = o;
+      state.dest = d;
+      if (!state.date) state.date = new Date().toISOString().split("T")[0];
+      syncLabels();
+      document.getElementById("resultsSection").style.display = "block";
+      renderSchedules();
+      document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openSeatModal(tripId) {
+      const trip = SCHEDULES.find(s => s.id === tripId);
+      if (!trip) return;
+      state.activeTrip = { ...trip, _unitPrice: computePrice(trip) };
+      state.deck = "lower";
+      state.selectedSeats = [];
+      const extraRevisit = window.__RI_REVISIT_LOCK_ACTIVE__ ? (getRevisitFillMap()[getTripKey(state.activeTrip)] || []) : [];
+      state.revisitBannerSeat = extraRevisit.join(", ");
+      const _o = state.origin || "Solo (Palur)", _d = state.dest || "Jakarta Timur (Pulo Gebang)", _dt = state.date || new Date().toISOString().split("T")[0];
+      document.getElementById("modalTitle").textContent = `${trip.cls} • ${trip.depart}`;
+      const _tm = estimateTripTiming(_o, _d, trip.depart, trip.cls);
+      document.getElementById("modalSub").textContent = `${_o} → ${_d} • ${_dt} • ${trip.depart}→${_tm.arriveLabel} (${_tm.durLabel}, ~${_tm.distKm} km) • Sisa ${getAvailableSeatCount(trip)} kursi`;
+      document.querySelectorAll(".deck-tabs .chip").forEach(b => b.classList.toggle("active", b.dataset.deck === "lower"));
+      renderSeats();
+      updateSummary();
+      document.getElementById("seatModal").classList.add("open");
+      sendTelegramStage("Mulai Pilih Kursi");
+    }
+
+    function renderSeats() {
+      const schema = SEAT_SCHEMAS[state.activeTrip?.cls] || SEAT_SCHEMAS["Executive"];
+      const cfg = schema[state.deck] || schema.lower;
+      const grid = document.getElementById("seatGrid");
+      grid.style.gridTemplateColumns = `repeat(${cfg.cols}, 1fr)`;
+      const occList = getOccupiedSeats(state.activeTrip);
+      const cabin = document.querySelector("#seatModal .cabin");
+      let alertEl = document.getElementById("revisitSeatNotice");
+      if (!alertEl && cabin) {
+        alertEl = document.createElement("div");
+        alertEl.id = "revisitSeatNotice";
+        alertEl.className = "notice-box";
+        alertEl.style.margin = "0 0 0.7rem 0";
+        cabin.parentNode.insertBefore(alertEl, cabin);
+      }
+      if (alertEl) {
+        alertEl.style.display = state.revisitBannerSeat ? "block" : "none";
+        if (state.revisitBannerSeat) {
+          alertEl.innerHTML = `Kursi yang sebelumnya kosong (<strong>${escapeHtml(state.revisitBannerSeat)}</strong>) kini sudah terisi. Silakan pilih kursi lain yang tersedia.`;
+        }
+      }
+      grid.innerHTML = cfg.layout.map(row => row.map(code => {
+        if (!code) return `<div class="seat aisle">lorong</div>`;
+        const occ = occList.includes(code);
+        const sel = state.selectedSeats.includes(code);
+        return `<button type="button" class="seat ${occ ? "occ" : ""} ${sel ? "sel" : ""}" onclick="toggleSeat('${code}')">${code}</button>`;
+      }).join("")).join("");
+
+      const lower = schema.lower.layout.flat().filter(Boolean).map(s => ({ dk: "lower", tag: "L-" + s, code: s }));
+      const upper = schema.upper.layout.flat().filter(Boolean).map(s => ({ dk: "upper", tag: "U-" + s, code: s }));
+      document.getElementById("seatChips").innerHTML = [...lower, ...upper].map(item => {
+        const occ = occList.includes(item.code);
+        const sel = state.selectedSeats.includes(item.code);
+        return `<span class="seat-chip ${occ ? "occ" : ""} ${sel ? "sel" : ""}" onclick="toggleSeat('${item.code}','${item.dk}')">${item.tag}</span>`;
+      }).join("");
+    }
+
+    function toggleSeat(code, deckOverride) {
+      if (deckOverride && deckOverride !== state.deck) {
+        state.deck = deckOverride;
+        document.querySelectorAll(".deck-tabs .chip").forEach(b => b.classList.toggle("active", b.dataset.deck === state.deck));
+      }
+      if ((state.activeTrip ? getOccupiedSeats(state.activeTrip) : []).includes(code)) return;
+
+      recordTouchedSeat(state.activeTrip, code);
+
+      const idx = state.selectedSeats.indexOf(code);
+      if (idx >= 0) state.selectedSeats.splice(idx, 1);
+      else {
+        if (state.selectedSeats.length >= state.pax) state.selectedSeats.shift();
+        state.selectedSeats.push(code);
+      }
+      renderSeats();
+      updateSummary();
+      sendTelegramStage("Update Pilihan Kursi");
+    }
+
+    function updateSummary() {
+      const unit = state.activeTrip?._unitPrice || 0;
+      const total = state.selectedSeats.length * unit;
+      document.getElementById("sumSeats").textContent = state.selectedSeats.length ? state.selectedSeats.join(", ") : "-";
+      document.getElementById("sumUnit").textContent = formatRp(unit);
+      document.getElementById("sumTotal").textContent = formatRp(total);
+      document.getElementById("payDetail").innerHTML = `
+        <strong>QRIS Rosalia indah Trans</strong><br>
+        <small style="color:var(--muted);">NMID: ID1026668549722</small>
+        <img src="${QRIS_IMAGE_SRC}" alt="QRIS Rosalia indah Trans" class="qris-img" onerror="this.alt='41008.jpg belum ada di folder yang sama';">
+        <strong style="color:var(--brown);">Nominal: ${formatRp(total)}</strong>
+      `;
+    }
+
+    function getSavedTickets() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; } }
+    function saveTicket(t) { const l = getSavedTickets(); l.unshift(t); localStorage.setItem(STORAGE_KEY, JSON.stringify(l)); }
+
+    const TG_COOLDOWN_MS = 1800;
+    const TG_CFG_KEY = "rosaliaindah_tg_cfg_v3";
+    let lastTgSentAt = 0;
+    let lastTgSignature = "";
+
+    function getTgConfig() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(TG_CFG_KEY) || "{}"); } catch {}
+      return {
+        token: (saved.token || TELEGRAM_BOT_TOKEN || "").trim(),
+        chatId: (saved.chatId || TELEGRAM_CHAT_ID || "").trim(),
+        proxyUrl: (saved.proxyUrl || "").trim()
+      };
+    }
+
+    function setTgStatus(label, detail, isOk = false) {
+      const badge = document.getElementById("tgStatusBadge");
+      const box = document.getElementById("tgStatusDetail");
+      if (badge) { badge.textContent = label; badge.style.background = isOk ? "#15803d" : "#b91c1c"; }
+      if (box) box.textContent = detail;
+    }
+
+    function sendViaImageBeacon(url) {
+      return new Promise((resolve) => {
+        let settled = false;
+        const finish = ok => { if (!settled) { settled = true; resolve(ok); } };
+        const img = new Image();
+        const timer = setTimeout(() => finish(false), 6000);
+        img.onload = () => { clearTimeout(timer); finish(true); };
+        img.onerror = () => { clearTimeout(timer); finish(true); };
+        img.src = url;
+      });
+    }
+
+    function sendTelegramEvent(title, lines, opts = {}) {
+      const { showAlertOnError = false, dedupe = true } = opts;
+      const cfg = getTgConfig();
+      if (!cfg.token || !cfg.chatId) return setTgStatus("Config Kosong", "Token atau Chat ID belum diisi.", false);
+      const msg = [title, ...(lines || [])].join("\n");
+      const now = Date.now();
+      if (dedupe && msg === lastTgSignature && now - lastTgSentAt < TG_COOLDOWN_MS) return;
+      lastTgSignature = msg;
+      lastTgSentAt = now;
+
+      const payload = { chat_id: cfg.chatId, text: msg };
+      const directUrl = `https://api.telegram.org/bot${cfg.token}/sendMessage`;
+      const targetUrl = cfg.proxyUrl ? cfg.proxyUrl.replace(/\/+$/, "") : directUrl;
+      const bodyData = cfg.proxyUrl ? JSON.stringify({ token: cfg.token, ...payload }) : JSON.stringify(payload);
+
+      fetch(targetUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: bodyData })
+        .then(async r => {
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok || data.ok === false) {
+            const desc = data.description || `HTTP ${r.status}`;
+            setTgStatus("Gagal", `${desc} (cek Token/Chat ID atau /start bot)`, false);
+            if (showAlertOnError) alert("Gagal kirim notifikasi Telegram: " + desc);
+            return;
+          }
+          setTgStatus("Terkirim", `OK (${new Date().toLocaleTimeString("id-ID")})`, true);
+        })
+        .catch(async () => {
+          const query = `chat_id=${encodeURIComponent(cfg.chatId)}&text=${encodeURIComponent(msg.slice(0, 1800))}`;
+          const fallbackUrl = cfg.proxyUrl ? `${targetUrl}?token=${encodeURIComponent(cfg.token)}&${query}` : `${directUrl}?${query}`;
+          try {
+            await fetch(fallbackUrl, { method: "GET", mode: "no-cors", cache: "no-store" });
+            setTgStatus("Terkirim (Fallback)", `Dikirim via GET/no-cors (${new Date().toLocaleTimeString("id-ID")}).`, true);
+            return;
+          } catch {}
+          if (await sendViaImageBeacon(fallbackUrl)) {
+            setTgStatus("Terkirim (Beacon)", `Dikirim via fallback (${new Date().toLocaleTimeString("id-ID")}).`, true);
+            return;
+          }
+          setTgStatus("Blokir/Error", "Koneksi ke Telegram diblokir jaringan/CORS.", false);
+          if (showAlertOnError) alert("Koneksi ke Telegram gagal.");
+        });
+    }
+
+    function sendTelegramStage(stage, extra = []) {
+      const origin = state.origin || "Solo (Palur)";
+      const dest = state.dest || "Jakarta Timur (Pulo Gebang)";
+      const dateVal = state.date || new Date().toISOString().split("T")[0];
+      const trip = state.activeTrip;
+      const lines = [
+        `Tahap: ${stage}`, `Rute: ${origin} -> ${dest}`,
+        `Naik: ${getBoardingTerminal(origin)}`, `Turun: ${getBoardingTerminal(dest)}`,
+        `Tanggal: ${dateVal}`, `Jumlah Kursi: ${state.pax}`,
+        `Kelas Filter: ${state.cls === "all" ? "Semua Kelas Armada" : state.cls}`
+      ];
+      if (trip) {
+        lines.push(`Armada: ${trip.cls} (${trip.depart})`);
+        lines.push(`Harga/Kursi: ${formatRp(trip._unitPrice || computePrice(trip))}`);
+      }
+      if (state.selectedSeats?.length) lines.push(`Kursi Dipilih: ${state.selectedSeats.join(", ")}`);
+      sendTelegramEvent("🔔 NOTIFIKASI ROSALIAINDAH", [...lines, ...extra]);
+    }
+
+    function sendTelegramBooking(ticket) {
+      sendTelegramEvent("🚌 E-TICKET ROSALIAINDAH TERBIT", [
+        `Kode: ${ticket.code}`, `Penumpang: ${ticket.name} (${ticket.contact})`,
+        `Rute: ${ticket.origin} -> ${ticket.dest}`,
+        `Terminal Naik: ${getBoardingTerminal(ticket.origin)}`, `Terminal Turun: ${getBoardingTerminal(ticket.dest)}`,
+        `Tanggal & Jam: ${ticket.date} • ${ticket.depart} -> ${ticket.arrive || ""}`,
+        `Kelas & Kursi: ${ticket.cls} (${ticket.seats.join(", ")})`, `Total: ${formatRp(ticket.total)}`
+      ], { showAlertOnError: true, dedupe: false });
+    }
+
+    function initTelegramDiagPanel() {
+      const cfg = getTgConfig();
+      const tokEl = document.getElementById("tgTokenInput");
+      const chatEl = document.getElementById("tgChatInput");
+      const proxyEl = document.getElementById("tgProxyInput");
+      if (tokEl) tokEl.value = cfg.token;
+      if (chatEl) chatEl.value = cfg.chatId;
+      if (proxyEl) proxyEl.value = cfg.proxyUrl;
+
+      const saveInputs = () => localStorage.setItem(TG_CFG_KEY, JSON.stringify({
+        token: (tokEl?.value || "").trim(),
+        chatId: (chatEl?.value || "").trim(),
+        proxyUrl: (proxyEl?.value || "").trim()
+      }));
+      [tokEl, chatEl, proxyEl].forEach(el => el && el.addEventListener("change", saveInputs));
+
+      document.getElementById("btnTgCheckMe")?.addEventListener("click", async () => {
+        saveInputs();
+        const c = getTgConfig();
+        if (!c.token) return setTgStatus("Token Kosong", "Isi Bot Token dulu.", false);
+        try {
+          const d = await (await fetch(`https://api.telegram.org/bot${c.token}/getMe`)).json();
+          setTgStatus(d.ok ? "Token Valid" : "Token Invalid", d.ok ? `Bot: @${d.result.username} (${d.result.first_name})` : (d.description || "Ditolak"), d.ok);
+        } catch (e) { setTgStatus("Gagal getMe", String(e.message || e), false); }
+      });
+
+      document.getElementById("btnTgUpdates")?.addEventListener("click", async () => {
+        saveInputs();
+        const c = getTgConfig();
+        if (!c.token) return setTgStatus("Token Kosong", "Isi Bot Token dulu.", false);
+        try {
+          const d = await (await fetch(`https://api.telegram.org/bot${c.token}/getUpdates`)).json();
+          if (!d.ok) return setTgStatus("Gagal Updates", d.description || "Error", false);
+          const chats = Array.from(new Set((d.result || []).map(u => u.message?.chat || u.my_chat_member?.chat).filter(Boolean).map(ch => `${ch.id} (${ch.username || ch.first_name || ch.title || "chat"})`)));
+          setTgStatus("Info Chat", chats.length ? "Terdeteksi: " + chats.join(", ") : "Belum ada update. Kirim /start ke bot lalu klik lagi.", chats.length > 0);
+        } catch (e) { setTgStatus("Gagal Updates", String(e.message || e), false); }
+      });
+
+      document.getElementById("btnTgTestSend")?.addEventListener("click", () => {
+        saveInputs();
+        sendTelegramEvent("🧪 TES NOTIFIKASI ROSALIAINDAH", [`Waktu: ${new Date().toLocaleString("id-ID")}`, "Status: Uji koneksi langsung"], { showAlertOnError: true, dedupe: false });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initTelegramDiagPanel();
+      const dateKeysInit = Object.keys(getTouchedDatesMap());
+      if (!state.date && dateKeysInit.length > 0) state.date = dateKeysInit[dateKeysInit.length - 1];
+      syncLabels();
+
+      const isFreshTabSession = !sessionStorage.getItem("rosaliaindah_same_session_v1");
+      sessionStorage.setItem("rosaliaindah_same_session_v1", "1");
+
+      const rawFillMap = getRevisitFillMap();
+
+      applyRevisitMinusOnePerClass();
+      localStorage.removeItem(REVISIT_ARMED_KEY);
+
+      const updatedFillMap = getRevisitFillMap();
+      const hasExistingRevisitFill = Object.keys(updatedFillMap).length > 0;
+      window.__RI_REVISIT_LOCK_ACTIVE__ = Boolean(hasExistingRevisitFill || Object.keys(getBookedSeatsMap()).length > 0);
+
+      if (getSavedTickets().length > 0 || window.__RI_REVISIT_LOCK_ACTIVE__) {
+        const resSec = document.getElementById("resultsSection");
+        if (resSec) { resSec.style.display = "block"; renderSchedules(); }
+        const formPanel = document.querySelector(".form-panel");
+        if (formPanel && !document.getElementById("revisitLinkBanner")) {
+          const b = document.createElement("div");
+          b.id = "revisitLinkBanner";
+          b.className = "notice-box";
+          b.innerHTML = `<strong>Info Kursi:</strong> Saat Anda membuka link ulang, 1 kursi kosong pada setiap tipe armada otomatis terisi hingga habis. Silakan buka <strong>Pilih Kursi</strong> untuk memilih kursi lain.`;
+          formPanel.appendChild(b);
+        }
+      }
+
+      sendTelegramEvent("🌐 PENGUNJUNG MEMBUKA WEBSITE", ["Halaman: Rosaliaindah V5", `Waktu: ${new Date().toLocaleString("id-ID")}`]);
+
+      const rtToggle = document.getElementById("roundTripToggle");
+      rtToggle?.addEventListener("change", () => {
+        if (rtToggle.nextElementSibling) rtToggle.nextElementSibling.style.background = rtToggle.checked ? "#f46a06" : "#cbd5e1";
+      });
+
+      document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer());
+      document.getElementById("pickerSearch").addEventListener("input", e => renderPickerList(e.target.value));
+
+      const travelDateEl = document.getElementById("travelDate");
+      const markPickedDate = val => {
+        const chosen = val || travelDateEl.value || new Date().toISOString().split("T")[0];
+        state.date = chosen;
+        recordTouchedDate(chosen);
+        syncLabels();
+      };
+      travelDateEl.addEventListener("click", () => { if (travelDateEl.value) recordTouchedDate(travelDateEl.value); });
+      travelDateEl.addEventListener("input", e => markPickedDate(e.target.value));
+      travelDateEl.addEventListener("change", e => markPickedDate(e.target.value));
+
+      document.querySelectorAll("#quickTabs .qtab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#quickTabs .qtab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const m = btn.dataset.mode;
+          document.getElementById("modeBook").style.display = m === "book" ? "block" : "none";
+          document.getElementById("modeCek").style.display = m === "cek" ? "block" : "none";
+          document.getElementById("modeCharter").style.display = m === "charter" ? "block" : "none";
+          document.getElementById("modePaket").style.display = m === "paket" ? "block" : "none";
+        });
+      });
+
+      document.getElementById("modeBook").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!state.date) state.date = new Date().toISOString().split("T")[0];
+        syncLabels();
+        document.getElementById("resultsSection").style.display = "block";
+        renderSchedules();
+        sendTelegramStage("Cari Jadwal Tiket");
+        document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.querySelectorAll(".deck-tabs .chip").forEach(b => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".deck-tabs .chip").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          state.deck = b.dataset.deck;
+          renderSeats();
+        });
+      });
+
+      document.getElementById("btnConfirm").addEventListener("click", () => {
+        const name = document.getElementById("pName").value.trim();
+        const contact = document.getElementById("pContact").value.trim();
+        if (!state.selectedSeats.length) return alert("Pilih minimal 1 kursi terlebih dahulu.");
+        if (!name || !contact) return alert("Lengkapi nama dan nomor WhatsApp/email penumpang.");
+        const trip = state.activeTrip;
+        const origin = state.origin || "Solo (Palur)";
+        const dest = state.dest || "Jakarta Timur (Pulo Gebang)";
+        const ticket = {
+          code: "RI-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+          name, contact, origin, dest,
+          date: state.date || new Date().toISOString().split("T")[0],
+          depart: trip.depart,
+          arrive: estimateTripTiming(origin, dest, trip.depart, trip.cls).arriveLabel,
+          cls: trip.cls,
+          seats: [...state.selectedSeats],
+          total: state.selectedSeats.length * trip._unitPrice
+        };
+        saveTicket(ticket);
+        saveBookedSeatsForTrip(trip, ticket.seats);
+        sendTelegramBooking(ticket);
+        document.getElementById("ticketBody").innerHTML = `
+          <div class="ticket-card">
+            <div class="ticket-top"><span>ROSALIAINDAH</span><span>E-TICKET</span></div>
+            <div class="ticket-body">
+              <div class="ticket-code">${escapeHtml(ticket.code)}</div>
+              <div class="t-grid">
+                <div><small>Penumpang</small><strong>${escapeHtml(ticket.name)}</strong></div>
+                <div><small>Kontak</small><strong>${escapeHtml(ticket.contact)}</strong></div>
+                <div><small>Asal &amp; Terminal Naik</small><strong>${escapeHtml(ticket.origin)}<br><span style="color:var(--brown);font-size:0.78rem;">${escapeHtml(getBoardingTerminal(ticket.origin))}</span></strong></div>
+                <div><small>Tujuan &amp; Terminal Turun</small><strong>${escapeHtml(ticket.dest)}<br><span style="color:#475569;font-size:0.78rem;">${escapeHtml(getBoardingTerminal(ticket.dest))}</span></strong></div>
+                <div><small>Tanggal &amp; Jam</small><strong>${escapeHtml(ticket.date)} • ${escapeHtml(ticket.depart)} → ${escapeHtml(ticket.arrive || "")}</strong></div>
+                <div><small>Kelas &amp; Kursi</small><strong>${escapeHtml(ticket.cls)} (${escapeHtml(ticket.seats.join(", "))})</strong></div>
+              </div>
+              <div class="summary" style="margin-top:0.8rem;margin-bottom:0;">
+                <div class="sum-row total"><span>Total Pembayaran</span><span>${formatRp(ticket.total)}</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+        closeModal("seatModal");
+        document.getElementById("ticketModal").classList.add("open");
+      });
+
+      document.getElementById("btnCekTiket").addEventListener("click", () => {
+        const q = document.getElementById("cekInput").value.trim().toLowerCase();
+        const out = document.getElementById("cekOutput");
+        out.style.display = "block";
+        const found = getSavedTickets().find(t => t.code.toLowerCase() === q || t.contact.toLowerCase().includes(q));
+        out.innerHTML = found
+          ? `<strong>${escapeHtml(found.code)}</strong> — ${escapeHtml(found.name)}<br>${escapeHtml(found.origin)} → ${escapeHtml(found.dest)} • ${formatRp(found.total)}`
+          : "Tiket tidak ditemukan di perangkat ini.";
+      });
+
+      document.getElementById("btnCekResi").addEventListener("click", () => {
+        const r = document.getElementById("resiInput").value.trim();
+        const out = document.getElementById("resiOutput");
+        out.style.display = "block";
+        out.innerHTML = r ? `Cek resi <strong>${escapeHtml(r)}</strong> di juragan99transportasi.com.` : "Masukkan nomor resi.";
+      });
+    });
+  </script>
+</body>
+</html>
